@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jsonldiff"
+version = "0.1.0"
+description = "Zero-dependency structural diff CLI and library for JSONL/NDJSON files."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "lighepersonal", email = "325790658+lighepersonal@users.noreply.github.com" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+jsonldiff = "jsonldiff.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jsonldiff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
